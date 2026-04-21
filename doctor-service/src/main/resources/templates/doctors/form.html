@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Form</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+</head>
+<body class="container mt-4">
+
+<h2 th:text="${doctor.doctorsId == null} ? 'Add New Doctor' : 'Edit Doctor'"></h2>
+
+<form th:action="@{/doctors/save}" th:object="${doctor}" method="post" class="mt-3" style="max-width: 500px;">
+
+    <!-- Hidden ID field for edit operations -->
+    <input type="hidden" th:field="*{doctorsId}"/>
+
+    <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input type="text" th:field="*{doctorsName}" class="form-control"
+               placeholder="Enter doctor's full name" required/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" th:field="*{doctorsEmail}" class="form-control"
+               placeholder="Enter email address"/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Mobile</label>
+        <input type="text" th:field="*{doctorsMobile}" class="form-control"
+               placeholder="Enter mobile number"/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Address</label>
+        <input type="text" th:field="*{doctorsAddress}" class="form-control"
+               placeholder="Enter address"/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" th:field="*{doctorsUsername}" class="form-control"
+               placeholder="Enter username"/>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" th:field="*{doctorsPassword}" class="form-control"
+               placeholder="Enter password"/>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save Doctor</button>
+    <a href="/doctors" class="btn btn-secondary ms-2">Cancel</a>
+
+</form>
+</body>
+</html>
